@@ -10,8 +10,8 @@ import java.util.List;
 public interface ProductRepository extends JpaRepository<Product, Long> {
 
     @Query("SELECT p from Product p where " +
-            "LOWER(p.name) LIKE LOWER(CONCAT('%',:query,'%'))" +
-            "or LOWER(p.description) LIKE LOWER(CONCAT('%',:query,'%'))")
+            "p.name LIKE CONCAT('%',:query,'%')" +
+            "or p.description LIKE CONCAT('%',:query,'%')")
     List<Product> searchProducts(String query);
 }
 
